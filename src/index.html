@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>13 Wishes, 13 Sacred Nights</title>
+  <meta name="description" content="Write thirteen wishes into a jar and burn one unread each night. The last one is yours to make happen." />
+  <meta name="theme-color" content="#0b1229" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path d=%22M50 4l9 37 37 9-37 9-9 37-9-37-37-9 37-9z%22 fill=%22%23e3a86b%22/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Never render-blocking: a pending stylesheet would also hold back the module script below -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English&family=Jim+Nightshade&family=Mystery+Quest&family=Sarabun:wght@400;600&family=Sriracha&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="loading">
+  <canvas id="hall" aria-hidden="true"></canvas>
+  <header>
+    <h1>13 Wishes, 13 Sacred Nights</h1>
+    <nav aria-label="Options">
+      <button type="button" id="demo">Watch the demo</button>
+      <button type="button" id="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" id="reset" hidden>Start over</button>
+    </nav>
+  </header>
+
+  <main id="panel">
+    <p id="warning" role="alert" hidden></p>
+    <section id="welcome">
+      <p>Write thirteen things you wish for in the year ahead, then burn one each night without reading it.</p>
+      <button type="button" id="begin" class="main">Write the first wish</button>
+    </section>
+    <form id="form" hidden>
+      <div class="row"><label for="wish" id="wish-label">Wish 1 of 13</label><span id="count"></span></div>
+      <textarea id="wish" rows="2" maxlength="120" enterkeyhint="send" placeholder="e.g. Visit the place I have long dreamed of"></textarea>
+      <button type="submit" id="send" class="main">Let the quill write and seal it</button>
+      <div class="row"><button type="button" id="undo">Take back the latest</button><button type="button" id="leave">Leave the desk</button></div>
+    </form>
+    <section id="night" hidden>
+      <h2 id="night-title"></h2>
+      <p id="night-text"></p>
+      <button type="button" id="shake" class="main">Shake the jar and burn one</button>
+      <button type="button" id="motion">Let me shake my phone</button>
+    </section>
+    <section id="last" hidden>
+      <h2 id="last-title">The last wish in the jar</h2>
+      <button type="button" id="open-last" class="main">Open the last envelope</button>
+      <div id="last-body" hidden>
+        <p id="last-wish"></p>
+        <p>This one is yours to make happen.</p>
+        <button type="button" id="save" class="main">Save as phone wallpaper</button>
+      </div>
+    </section>
+    <section id="demo-card" hidden>
+      <span id="demo-step"></span>
+      <h2 id="demo-title"></h2>
+      <p id="demo-text"></p>
+      <div class="row"><button type="button" id="demo-next" class="main">Next</button><button type="button" id="demo-exit">Leave the demo</button></div>
+    </section>
+    <ol id="nights" aria-label="Twelve nights" hidden></ol>
+  </main>
+  <p id="status" role="status"></p>
+
+  <dialog id="confirm" aria-labelledby="confirm-text">
+    <form method="dialog">
+      <p id="confirm-text">Delete every wish and every night already burned, and start over? This cannot be undone.</p>
+      <div class="row"><button value="no" autofocus>Cancel</button><button value="yes" class="main">Delete and start over</button></div>
+    </form>
+  </dialog>
+  <dialog id="picture" aria-label="Your wallpaper">
+    <img id="picture-img" alt="Wallpaper of the last wish" />
+    <p>If the file does not download, press and hold the picture and choose save.</p>
+    <button type="button" id="picture-close" class="main">Close</button>
+  </dialog>
+  <div id="veil"><p>Lighting the candles in the tower</p></div>
+  <noscript><p id="nojs">This page needs JavaScript</p></noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

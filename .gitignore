@@ -1,0 +1,7 @@
+node_modules/
+dist/
+renders/
+test-results/
+.DS_Store
+CLAUDE.md
+.claude/
