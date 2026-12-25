@@ -319,14 +319,16 @@ export function begin(hall, { still = false, mock = null } = {}) {
   if (Motion && !askMotion) listen();
   $('motion').onclick = async () => { try { if (await Motion.requestPermission() === 'granted') { listen(); say('You can shake your phone now'); } } catch { /* refused: the button still works */ } askMotion = false; render(); };
 
-  let picture = '';
+  let picture = '', files = null;
+  window.claude?.use?.('downloads').then((d) => { files = d; }).catch(() => {}); // inside a Claude artifact a plain download link is blocked
   $('save').onclick = async () => {
     $('save').disabled = true;
     try {
       const blob = await wallpaper(S().wishes[R.last(S())]);
       URL.revokeObjectURL(picture); picture = URL.createObjectURL(blob);
-      Object.assign(document.createElement('a'), { href: picture, download: 'wish-2027.png' }).click();
       $('picture-img').src = picture; $('picture').showModal();
+      if (files) await files.save({ filename: 'wish-2027.png', data: blob }).catch(() => {}); // declined: the picture is still on screen to press and hold
+      else Object.assign(document.createElement('a'), { href: picture, download: 'wish-2027.png' }).click();
     } catch (e) { console.error(e); say('Could not make the picture. Try again.'); }
     $('save').disabled = false;
   };
